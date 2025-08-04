@@ -1,0 +1,17 @@
+import mongoose from "mongoose";
+
+const recipeSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  ingredients: { type: [String], required: true },
+  instructions: { type: String, required: true },
+  time: { type: String },
+  coverImage: { type: String },
+}
+, {
+  timestamps: true,
+  versionKey: false,
+});
+
+const Recipe = mongoose.model("recipes", recipeSchema);
+
+export default Recipe;
